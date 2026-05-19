@@ -33,7 +33,10 @@ use crate::APP_USER_AGENT;
 /// Serializable configuration for constructing a model adapter.
 #[derive(Debug, Default, Clone, Deserialize, Serialize)]
 pub struct ModelConfig {
-    /// Provider family, such as `gemini`, `anthropic`, or `openai`.
+    /// Provider family, such as `gemini`, `anthropic`, `openai`, or `openai-chat`.
+    ///
+    /// Use `openai-chat` for OpenAI-compatible providers that expose
+    /// `/v1/chat/completions` but not `/v1/responses`.
     pub family: String,
 
     /// Provider-specific model name.
@@ -116,6 +119,11 @@ impl ModelConfig {
                     ))
                 }
             }
+            "openai-chat" => Model::with_completer(Arc::new(
+                openai::Client::new(&self.api_key, Some(self.api_base.clone()))
+                    .with_client(http_client)
+                    .completion_model(&self.model),
+            )),
             _ => return Err(format!("unsupported model family: {}", self.family).into()),
         };
 

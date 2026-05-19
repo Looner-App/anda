@@ -1,0 +1,11 @@
+{
+  "model": {
+    "family": "openai-chat",
+    "model": "MiniMax-M2",
+    "api_base": "https://api.minimax.io/v1",
+    "api_key": "REPLACE_WITH_NEW_MINIMAX_KEY",
+    "labels": ["primary", "minimax"],
+    "context_window": 204800,
+    "max_output": 4096
+  }
+}

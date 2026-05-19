@@ -58,7 +58,7 @@ impl Client {
         let endpoint = if endpoint.is_empty() {
             API_BASE_URL.to_string()
         } else {
-            endpoint
+            endpoint.trim_end_matches('/').to_string()
         };
         Self {
             endpoint,

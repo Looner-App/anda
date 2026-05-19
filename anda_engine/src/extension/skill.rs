@@ -236,8 +236,7 @@ impl SkillManager {
         }
         self.skills
             .write()
-            .entry(skill.agent_name.clone())
-            .insert_entry(skill.clone());
+            .insert(skill.agent_name.clone(), skill.clone());
 
         Ok(SkillContentOutput {
             name: skill.frontmatter.name,
